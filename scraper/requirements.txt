@@ -1,0 +1,5 @@
+google-cloud-bigquery
+setuptools
+git+https://github.com/FHantke/warcprox.git@ssl-wrap-socket-fix
+mitmproxy==10.2.3
+tqdm==4.67.1
