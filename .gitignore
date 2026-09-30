@@ -1,7 +1,3 @@
-csp_results.csv
-csp_summary.txt
-scraper/src/test_output
-
 # Repo specific
 output/
 misc/
@@ -190,3 +186,9 @@ cython_debug/
 #Data
 *.csv
 tools/
+
+#other
+csp_results.csv
+csp_summary.txt
+scraper/src/test_output
+.python-version

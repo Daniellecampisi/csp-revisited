@@ -24,9 +24,13 @@ def evaluate_csp_metrics(parsed_csp):
         'uses_hashes': any(re.match(r"^'sha(256|384|512)-", val) for val in script_src)
     }
 
-# Swap this list with your Tranco top 100 list
-test_domains = ["google.com", "github.com", "ycombinator.com"]
-records_data = []
+test_domains = []
+with open('tranco_top_10000.csv', mode='r', encoding='utf-8') as f:
+    reader = csv.reader(f)
+    for i, row in enumerate(reader):
+        if i >= 10000:  # Change this to 10000 later
+            break
+        test_domains.append(row[1])
 
 headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
 
