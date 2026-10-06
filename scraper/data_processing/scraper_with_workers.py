@@ -65,7 +65,7 @@ if __name__ == '__main__':
     with open('tranco/tranco_top_10000.csv', mode='r', encoding='utf-8') as f:
         reader = csv.reader(f)
         for i, row in enumerate(reader):
-            if i >= 10000:  # CHANGE THIS TO 10000 FOR TONIGHT'S FINAL RUN
+            if i >= 20:  # CHANGE THIS TO 10000 FOR TONIGHT'S FINAL RUN
                 break
             domains_to_scrape.append(row[1])
 

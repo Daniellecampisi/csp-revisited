@@ -179,7 +179,7 @@ def start_pagegraph(port_mitmd: int, brave_exec_path: str, output_path: str, ori
     pg_crawl_cmds = [
         "npm", "run", "crawl", "--", "-b", brave_exec_path, "-u", origin,
         "-t","10", "-o", pagegraph_dir,
-        "--extra-args", f'["--ignore-certificate-errors", "--proxy-server=http://127.0.0.1:{port_mitmd}"]',
+        "--extra-args", f'["--ignore-certificate-errors", "--proxy-server=http://127.0.0.1:{port_mitmd}", "--no-sandbox","--disable-dev-shm-usage", "--headless"]',
         # "--auto-open-devtools-for-tabs"
     ]
 
