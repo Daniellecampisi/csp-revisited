@@ -2,8 +2,36 @@ from typing import Any, Dict, List
 import os
 import subprocess
 import logging
+import signal
+import time
 
 from config import JS_HOOKING
+
+
+def _stop_process_group(pgid: int, grace_seconds: float = 2.0) -> None:
+    """Stop a command and any children it launched in its own session."""
+    try:
+        os.killpg(pgid, signal.SIGTERM)
+    except ProcessLookupError:
+        return
+    except PermissionError as exc:
+        logging.error(f"Could not signal process group {pgid}: {exc}")
+        return
+
+    deadline = time.monotonic() + grace_seconds
+    while time.monotonic() < deadline:
+        try:
+            os.killpg(pgid, 0)
+        except ProcessLookupError:
+            return
+        time.sleep(0.1)
+
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    except PermissionError as exc:
+        logging.error(f"Could not kill process group {pgid}: {exc}")
 
 def start_warc_prox(port_warcp: int, output_path: str, hostname: str, bin_dir: str) -> subprocess.Popen:
     """
@@ -189,16 +217,27 @@ def start_pagegraph(port_mitmd: int, brave_exec_path: str, output_path: str, ori
     else:
         pg_crawl_debug = ["--logging", "verbose"]
 
+    pagegraph = None
     try:
-        subprocess.run(
+        pagegraph = subprocess.Popen(
             pg_crawl_cmds + pg_crawl_debug,
             stdout=logfile_pagegraph,
             stderr=logfile_pagegraph,
             cwd=os.path.join(base_dir, "pagegraph-crawl"),
-            timeout=120,
+            start_new_session=True,
         )
-    except subprocess.TimeoutExpired:
-        logging.error(f"{origin} pagegraph-crawl timed out")
+        try:
+            return_code = pagegraph.wait(timeout=120)
+            if return_code:
+                logging.error(f"{origin} pagegraph-crawl exited with status {return_code}")
+        except subprocess.TimeoutExpired:
+            logging.error(f"{origin} pagegraph-crawl timed out after 120 seconds")
+    finally:
+        if pagegraph is not None:
+            # npm can leave Node/Brave descendants after exiting or timing out.
+            _stop_process_group(pagegraph.pid)
+            pagegraph.wait()
+        logfile_pagegraph.close()
 
 def check_run_completeness(input: Dict[str, str]) -> bool:
     """

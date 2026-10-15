@@ -15,6 +15,23 @@ from misc import start_mitmd_proxy, start_warc_prox, start_pagegraph, check_run_
 
 from config import BRAVE_EXEC_PATH
 
+
+def stop_proxy_process(process: subprocess.Popen) -> None:
+    """Gracefully stop a proxy; the batch process group catches forced leftovers."""
+    if process.poll() is None:
+        try:
+            process.send_signal(signal.SIGINT)
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            try:
+                process.terminate()
+                process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+        except ProcessLookupError:
+            pass
+
 def get_crux_list(output_path: str, yyyymm: str = "202311") -> List[Any]:
     """
     Reads and returns the curx list.
@@ -74,32 +91,29 @@ def run_task_helper(input: Dict[str, str]) -> None:
     base_dir = os.path.dirname(os.path.realpath(__file__))
     os.makedirs(os.path.join(output_path, "logs"))
 
-    # Setup warcprox for creating WARC files
-    port_warcp = 16000 + num
-    p_warcp = start_warc_prox(port_warcp, output_path, hostname, bin_dir)
+    p_warcp = None
+    p_mitmd = None
+    try:
+        # Setup warcprox for creating WARC files
+        port_warcp = 16000 + num
+        p_warcp = start_warc_prox(port_warcp, output_path, hostname, bin_dir)
 
-    # Setup mitmproxy for creating HAR files. 
-    # It also injects our hooking JS.
-    port_mitmd = 15000 + num
-    mitm_script = os.path.join(base_dir, "js_injector.py")
-    p_mitmd = start_mitmd_proxy(
-        port_mitmd, port_warcp, output_path,
-        hostname, bin_dir, mitm_script
-    )
+        # Setup mitmproxy for creating HAR files and injecting the JS hook.
+        port_mitmd = 15000 + num
+        mitm_script = os.path.join(base_dir, "js_injector.py")
+        p_mitmd = start_mitmd_proxy(
+            port_mitmd, port_warcp, output_path,
+            hostname, bin_dir, mitm_script
+        )
 
-    time.sleep(5) # Allow some time for proxies to be fully started
-
-     # Run page graph crawl
-    start_pagegraph(
-        port_mitmd, BRAVE_EXEC_PATH,
-        output_path, origin, base_dir
-    )
-
-    # Shut everything down
-    p_mitmd.send_signal(signal.SIGINT)
-    p_mitmd.wait()
-    p_warcp.send_signal(signal.SIGINT)
-    p_warcp.wait()
+        time.sleep(5)  # Allow proxies to start.
+        start_pagegraph(port_mitmd, BRAVE_EXEC_PATH, output_path, origin, base_dir)
+    finally:
+        # Always stop proxies, including when PageGraph raises or times out.
+        if p_mitmd is not None:
+            stop_proxy_process(p_mitmd)
+        if p_warcp is not None:
+            stop_proxy_process(p_warcp)
 
 def run_task(input: Dict[str, str]) -> None:
     """ 
@@ -124,7 +138,7 @@ def run_task(input: Dict[str, str]) -> None:
         if attempt < max_retries:
             shutil.move(output_path, output_path + "_failed_attempt_" + str(attempt))
             attempt += 1
-            time.sleep(30)
+            time.sleep(10)
             logging.info(f"Retry {hostname}")
         else:
             logging.info(f"Failed {hostname} due to missing files")
