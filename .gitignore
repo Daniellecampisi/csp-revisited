@@ -193,3 +193,4 @@ csp_summary.txt
 scraper/src/test_output
 .python-version
 /test_data
+/bui_test/TestOutput
