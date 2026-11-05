@@ -194,3 +194,4 @@ scraper/src/test_output
 .python-version
 /test_data
 /bui_test/TestOutput
+/bui_test/*.png
