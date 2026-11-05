@@ -1,9 +1,21 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html>
-<head><title>Back Navigation Test - Page 1</title></head>
+<head>
+    <meta http-equiv="Content-Security-Policy"
+          content="script-src 'none';">
+
+    <title>Back Navigation + CSP Test</title>
+</head>
+
 <body>
     <h1 id="page-marker">PAGE 1</h1>
-    <p>Starting page for the Android Back navigation test.</p>
-    <a id="go-page-2" href="back_second.html">Navigate to PAGE 2</a>
+
+    <p>PAGE 1 has Content Security Policy enabled.</p>
+    <p>Policy: script-src 'none'</p>
+
+    <a id="go-page-2" href="back_second.html">
+        Navigate to PAGE 2
+    </a>
 </body>
 </html>
