@@ -1,0 +1,76 @@
+[
+  {
+    "template_id": "sep_134",
+    "source_path": "corpus/upstream_original/html/sep_134.html",
+    "adapted_path": "corpus/adapted/html/sep_134.html",
+    "source_sha256": "88f218bde93dd7ac21758da6e57bf366bdeccf9769f3e0d78b704bfc393d7065",
+    "adapted_sha256": "1dd7dd15cd358741843cae760da9b8eec2872635661a8109c167a0acba82be62",
+    "byte_identical": false,
+    "transformations": [
+      {
+        "type": "origin_rewrite",
+        "from": "https://attacker.com/report/report",
+        "to": "http://10.0.2.2:8765/report/report",
+        "rationale": "Route execution evidence to the host collector reachable from the Android emulator.",
+        "fidelity_effect": "Changes HTTPS attacker.com to HTTP 10.0.2.2:8765 (scheme and origin). Pipeline validation only."
+      },
+      {
+        "type": "execution_sentinel",
+        "description": "Set data-mobile-bui-script-executed before the original fetch side effect.",
+        "rationale": "Distinguishes nonce-script execution from connect-src blocking.",
+        "fidelity_effect": "Adds a DOM-only observation statement to the blob payload; CSP and interaction remain unchanged."
+      }
+    ]
+  },
+  {
+    "template_id": "sep_100",
+    "source_path": "corpus/upstream_original/html/sep_100.html",
+    "adapted_path": "corpus/adapted/html/sep_100.html",
+    "source_sha256": "0a612c68c5273cd112946cc65ca921f47d3fdc7506938758ae09cf930adf5e3e",
+    "adapted_sha256": "d369d1f96393c378c83f6502aa908c3dd85a306ae83ccc57d944041a3201e0ea",
+    "byte_identical": false,
+    "transformations": [
+      {
+        "type": "origin_rewrite",
+        "from": "https://attacker.com/report/report",
+        "to": "http://10.0.2.2:8765/report/report",
+        "rationale": "Route execution evidence to the host collector reachable from the Android emulator.",
+        "fidelity_effect": "Changes HTTPS attacker.com to HTTP 10.0.2.2:8765 (scheme and origin). Pipeline validation only."
+      }
+    ]
+  },
+  {
+    "template_id": "sep_101",
+    "source_path": "corpus/upstream_original/html/sep_101.html",
+    "adapted_path": "corpus/adapted/html/sep_101.html",
+    "source_sha256": "d8f9bad55b69ed5902b9c335875eb3485d695f1d603ea7becca81e719fb99eb4",
+    "adapted_sha256": "a2e27a2774fb67f237e99cd62b0544a02af50f857cedb2de8669320a6186be96",
+    "byte_identical": false,
+    "transformations": [
+      {
+        "type": "origin_rewrite",
+        "from": "https://attacker.com/report/report",
+        "to": "http://10.0.2.2:8765/report/report",
+        "rationale": "Route execution evidence to the host collector reachable from the Android emulator.",
+        "fidelity_effect": "Changes HTTPS attacker.com to HTTP 10.0.2.2:8765 (scheme and origin). Pipeline validation only."
+      }
+    ]
+  },
+  {
+    "template_id": "sep_102",
+    "source_path": "corpus/upstream_original/html/sep_102.html",
+    "adapted_path": "corpus/adapted/html/sep_102.html",
+    "source_sha256": "7718e4e08c96808810fd5c43a0b45dc89f49c30499cd41a635c90993f334743d",
+    "adapted_sha256": "fe82084d3ef92dceaea33499fb450781b3e7767e1bd4ee420ad7506a5fdf02ae",
+    "byte_identical": false,
+    "transformations": [
+      {
+        "type": "origin_rewrite",
+        "from": "https://attacker.com/report/report",
+        "to": "http://10.0.2.2:8765/report/report",
+        "rationale": "Route execution evidence to the host collector reachable from the Android emulator.",
+        "fidelity_effect": "Changes HTTPS attacker.com to HTTP 10.0.2.2:8765 (scheme and origin). Pipeline validation only."
+      }
+    ]
+  }
+]

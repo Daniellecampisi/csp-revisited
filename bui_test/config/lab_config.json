@@ -1,0 +1,9 @@
+{
+  "appium_url": "http://127.0.0.1:4723",
+  "device": "emulator-5554",
+  "server_host": "0.0.0.0",
+  "server_port": 8765,
+  "emulator_host": "10.0.2.2",
+  "allow_new_tab_group_fallback": false,
+  "long_press_duration_ms": 1500
+}

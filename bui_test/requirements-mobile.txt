@@ -1,0 +1,4 @@
+Appium-Python-Client==6.0.9
+Flask==3.0.3
+selenium==4.51.0
+pytest>=8,<10

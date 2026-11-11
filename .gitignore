@@ -195,3 +195,4 @@ scraper/src/test_output
 /test_data
 /bui_test/TestOutput
 /bui_test/*.png
+/bui_test/backups
