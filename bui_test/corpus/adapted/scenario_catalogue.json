@@ -14,9 +14,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2480_DEPTH1",
@@ -33,9 +33,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2481_DEPTH1",
@@ -90,9 +90,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2484_DEPTH1",
@@ -166,9 +166,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2488_DEPTH1",
@@ -204,9 +204,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2490_DEPTH1",
@@ -261,9 +261,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2493_DEPTH1",
@@ -318,9 +318,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2496_DEPTH1",
@@ -375,9 +375,9 @@
     "selector": "#a1",
     "interaction_title": "Open link in new tab",
     "interaction_num": "1",
-    "android_support": "IMPLEMENTED",
-    "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
-    "equivalence_note": "Exact Android Chrome menu label and new-handle creation are verified at runtime."
+    "android_support": "UNSUPPORTED",
+    "android_mapping": null,
+    "equivalence_note": "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction."
   },
   {
     "case_id": "2499_DEPTH1",

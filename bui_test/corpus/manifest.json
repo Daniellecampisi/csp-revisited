@@ -4910,7 +4910,7 @@
       "source_path": "corpus/upstream_original/html/sep_100.html",
       "adapted_path": "corpus/adapted/html/sep_100.html",
       "source_sha256": "0a612c68c5273cd112946cc65ca921f47d3fdc7506938758ae09cf930adf5e3e",
-      "adapted_sha256": "d369d1f96393c378c83f6502aa908c3dd85a306ae83ccc57d944041a3201e0ea",
+      "adapted_sha256": "71012fff9e88449ad53af54f0ae9a9bce3e11980e660bd3aed8f382d12919ac5",
       "byte_identical": false,
       "transformations": [
         {
@@ -4919,6 +4919,12 @@
           "to": "http://10.0.2.2:8765/report/report",
           "rationale": "Route execution evidence to the host collector reachable from the Android emulator.",
           "fidelity_effect": "Changes HTTPS attacker.com to HTTP 10.0.2.2:8765 (scheme and origin). Pipeline validation only."
+        },
+        {
+          "type": "execution_sentinel",
+          "description": "Set data-mobile-bui-script-executed before the report navigation.",
+          "rationale": "Distinguishes data script execution from blocked script execution.",
+          "fidelity_effect": "Adds a DOM-only observation statement to the data payload; CSP and interaction remain unchanged."
         }
       ]
     },

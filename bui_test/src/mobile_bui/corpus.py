@@ -187,6 +187,20 @@ def _make_adaptations() -> list[dict[str, Any]]:
                     "fidelity_effect": "Adds a DOM-only observation statement to the blob payload; CSP and interaction remain unchanged.",
                 }
             )
+        if template_id == "sep_100":
+            marker = "<script>window.location='http://10.0.2.2:8765/report/report'"
+            replacement = "<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report'"
+            if marker not in text:
+                raise RuntimeError("Expected sep_100 data payload was not found for adaptation")
+            text = text.replace(marker, replacement, 1)
+            transformations.append(
+                {
+                    "type": "execution_sentinel",
+                    "description": "Set data-mobile-bui-script-executed before the report navigation.",
+                    "rationale": "Distinguishes data script execution from blocked script execution.",
+                    "fidelity_effect": "Adds a DOM-only observation statement to the data payload; CSP and interaction remain unchanged.",
+                }
+            )
         adapted = text.encode("utf-8")
         destination = ADAPTED_ROOT / "html" / f"{template_id}.html"
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -285,6 +299,12 @@ def validate_corpus() -> dict[str, Any]:
             mismatches.append(f"missing:{entry['local_path']}")
         elif sha256_file(path) != entry["sha256"]:
             mismatches.append(f"hash:{entry['local_path']}")
+    for adaptation in manifest.get("adaptations", []):
+        path = PROJECT_ROOT / adaptation["adapted_path"]
+        if not path.is_file():
+            mismatches.append(f"missing:{adaptation['adapted_path']}")
+        elif sha256_file(path) != adaptation["adapted_sha256"]:
+            mismatches.append(f"hash:{adaptation['adapted_path']}")
     cases = load_scenarios(
         ORIGINAL_ROOT / "scenarios" / "blob",
         ORIGINAL_ROOT / "scenarios" / "data",

@@ -39,6 +39,17 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(400, self.client.get("/render/sep_134").status_code)
         self.assertEqual(404, self.client.get("/render/sep_9999", query_string={"csp": "default-src 'none'"}).status_code)
 
+    def test_data_pilot_adaptation_has_execution_sentinel_and_tracking(self):
+        response = self.client.get(
+            "/render/sep_100",
+            query_string={"csp": "script-src 'nonce-123';", "adapt": "mobile", "run_id": "r-data", "case_id": "1680_DEPTH1"},
+        )
+        self.assertEqual("adapted", response.headers["X-Mobile-BUI-Template-Variant"])
+        body = response.get_data(as_text=True)
+        self.assertIn("mobileBuiScriptExecuted", body)
+        self.assertIn("run_id=r-data", body)
+        self.assertIn("case_id=1680_DEPTH1", body)
+
     def test_report_event_is_queryable(self):
         response = self.client.get("/report/report", query_string={"run_id": "r2", "case_id": "c2"})
         self.assertEqual(200, response.status_code)

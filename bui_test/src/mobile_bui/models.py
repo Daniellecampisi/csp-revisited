@@ -108,6 +108,15 @@ class TrialResult:
     reason: str = ""
     adaptation_notes: list[str] = field(default_factory=list)
     fidelity_flags: list[str] = field(default_factory=list)
+    result_origin: str = "synthetic_fixture"
+    adapted_html_sha256: str | None = None
+    interaction_mode: str = "native"
+    record_type: str = "EXPERIMENT"
+    availability_status: str = "NOT_YET_TESTED"
+    failure_stage: str | None = None
+    interaction_outcome: str = "NOT_ATTEMPTED"
+    navigation_outcome: str = "NOT_ATTEMPTED"
+    csp_observations: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return _json_ready(asdict(self))

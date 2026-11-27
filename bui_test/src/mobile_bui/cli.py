@@ -58,11 +58,14 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--case", required=True)
     run.add_argument("--device", default="emulator-5554")
     run.add_argument("--trials", type=int, default=1)
+    run.add_argument("--attach-running", action="store_true", help="Guarded attachment to prepared running Chrome")
+    run.add_argument("--interaction-mode", choices=['native', 'native-new-window', 'android-target-blank'], default='native')
+    run.add_argument("--positive-control", action="store_true", help="Permissive-policy collector control; excluded from experiment counts")
 
-    pilot = commands.add_parser("run-pilot", help="Run selected blob and data vertical-slice cases")
+    pilot = commands.add_parser("run-pilot", help="Run the supported data new-tab pilot case")
     pilot.add_argument("--device", default="emulator-5554")
     pilot.add_argument("--trials", type=int, default=1)
-    pilot.add_argument("--cases", nargs="+", default=["2479_DEPTH1", "1680_DEPTH1"])
+    pilot.add_argument("--cases", nargs="+", default=["1680_DEPTH1"])
 
     export = commands.add_parser("export", help="Export append-only trial results")
     export.add_argument("--format", choices=["csv"], default="csv")
@@ -123,8 +126,14 @@ def main(argv: list[str] | None = None) -> int:
         for case_id in case_ids:
             case = find_case(cases, case_id)
             for trial in range(1, args.trials + 1):
-                result = run_case(case, config, trial=trial)
+                result = run_case(case, config, trial=trial,
+                                  attach_running=getattr(args, 'attach_running', False),
+                                  interaction_mode=getattr(args, 'interaction_mode', 'native'),
+                                  positive_control=getattr(args, 'positive_control', False))
                 results.append(result.to_dict())
+                if result.execution_status.value not in {'PASS', 'UNSUPPORTED'}:
+                    _json(results)
+                    return 1
         _json(results)
         return 0 if all(result["execution_status"] in ("PASS", "UNSUPPORTED") for result in results) else 1
     if args.command == "export":

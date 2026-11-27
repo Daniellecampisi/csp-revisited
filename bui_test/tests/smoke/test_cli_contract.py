@@ -13,6 +13,9 @@ class CliContractTests(unittest.TestCase):
         ):
             self.assertEqual(arguments[0], parser.parse_args(arguments).command)
 
+    def test_default_pilot_excludes_unsupported_blob_case(self):
+        self.assertEqual(["1680_DEPTH1"], build_parser().parse_args(["run-pilot"]).cases)
+
 
 if __name__ == "__main__":
     unittest.main()

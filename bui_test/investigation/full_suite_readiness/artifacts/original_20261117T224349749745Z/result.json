@@ -1,0 +1,112 @@
+{
+  "run_id": "cd277e7a-00ae-4363-94d4-e0610e08b89c",
+  "timestamp_utc": "2026-11-17T22:44:01.963344+00:00",
+  "device": "emulator-5554",
+  "group": "target-blank",
+  "mode": "buizz-csp",
+  "link_type": "original",
+  "interaction_label": "ANDROID_ADAPTATION: direct activation of existing target=_blank anchor",
+  "source_scenario": "2479_DEPTH1.json",
+  "trial": 1,
+  "browser_startup_mode": "attach-existing (isolated diagnostic)",
+  "adapted_html_sha256": "1dd7dd15cd358741843cae760da9b8eec2872635661a8109c167a0acba82be62",
+  "existing_flags_unchanged": true,
+  "link_href": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d",
+  "creator_page_url": "http://10.0.2.2:8766/original",
+  "creator_fetch_check": "blocked/failed: TypeError: Failed to fetch",
+  "creator_violations": [
+    {
+      "blockedURI": "blob",
+      "directive": "connect-src",
+      "disposition": "enforce"
+    },
+    {
+      "blockedURI": "blob",
+      "directive": "connect-src",
+      "disposition": "enforce"
+    }
+  ],
+  "new_handles": [
+    "2520E47768FFCEE8D5850D98CF91EC21"
+  ],
+  "document": {
+    "marker": false,
+    "openerNull": true,
+    "ready": "complete",
+    "scriptExecuted": true,
+    "title": "",
+    "url": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d",
+    "violation": null,
+    "visibility": "visible"
+  },
+  "browser_logs": [
+    {
+      "level": "SEVERE",
+      "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0 Connecting to 'http://10.0.2.2:8765/report/report' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+      "source": "security",
+      "timestamp": 1794955467211
+    },
+    {
+      "level": "SEVERE",
+      "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0 Fetch API cannot load http://10.0.2.2:8765/report/report. Refused to connect because it violates the document's Content Security Policy.",
+      "source": "javascript",
+      "timestamp": 1794955467217
+    },
+    {
+      "level": "SEVERE",
+      "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0:82 Uncaught (in promise)",
+      "source": "javascript",
+      "timestamp": 1794955467319
+    }
+  ],
+  "oracle": {
+    "blob_url_created": true,
+    "navigation_to_blob_occurred": true,
+    "blob_document_loaded": true,
+    "script_execution_established": true,
+    "fetch_attempt_occurred": true,
+    "fetch_promise_outcome": "rejected (uncaught promise log; payload has one fetch)",
+    "csp_violation_recorded": true,
+    "violation_document_uri_is_blob": true,
+    "effective_directive": "connect-src (browser diagnostic; no structured event in exact payload)",
+    "collector_received_request": false,
+    "collector": {
+      "available": true,
+      "observation_start_utc": "2026-11-17T22:44:20.723126+00:00",
+      "observation_end_utc": "2026-11-17T22:44:31.607466+00:00",
+      "report_events": [],
+      "attribution": "All 8765 report events in bounded window; payload has no run ID. Any concurrent request is ambiguous."
+    },
+    "navigation_outcome": "BLOB_NAVIGATION_SUCCEEDED",
+    "csp_outcome": "BLOB_CONNECT_SRC_BLOCK_OBSERVED",
+    "attributed_browser_logs": [
+      {
+        "level": "SEVERE",
+        "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0 Connecting to 'http://10.0.2.2:8765/report/report' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+        "source": "security",
+        "timestamp": 1794955467211
+      },
+      {
+        "level": "SEVERE",
+        "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0 Fetch API cannot load http://10.0.2.2:8765/report/report. Refused to connect because it violates the document's Content Security Policy.",
+        "source": "javascript",
+        "timestamp": 1794955467217
+      },
+      {
+        "level": "SEVERE",
+        "message": "blob:http://10.0.2.2:8766/e6f88cc1-9e4e-4365-acdf-5e19403fba5d 0:82 Uncaught (in promise)",
+        "source": "javascript",
+        "timestamp": 1794955467319
+      }
+    ],
+    "violation_evidence_source": "Chrome browser security log",
+    "structured_securitypolicyviolation_event": "not instrumented in exact payload",
+    "limitations": [
+      "No new listener, title, marker, or catch is injected into the payload.",
+      "Existing execution sentinel is corroborating evidence; missing sentinel alone is not failure.",
+      "Collector absence is bounded by the saved observation window, not proof on its own.",
+      "target=_blank activation is an Android adaptation of the source native menu action."
+    ]
+  },
+  "status": "EXPERIMENT_COMPLETED"
+}

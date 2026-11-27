@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -40,37 +41,42 @@ def _connect(path: Path) -> sqlite3.Connection:
 def append_result(result: TrialResult, db_path: Path = DEFAULT_DB, jsonl_path: Path = DEFAULT_JSONL) -> None:
     payload = result.to_dict()
     serialized = json.dumps(payload, sort_keys=True, ensure_ascii=False)
-    with _connect(db_path) as connection:
-        connection.execute(
-            """
-            INSERT INTO trials (
-                run_id, timestamp_utc, trial, case_id, source_set,
-                execution_status, oracle_status, reason, payload_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                result.run_id,
-                result.timestamp_utc,
-                result.trial,
-                result.case_id,
-                result.source_set,
-                result.execution_status.value,
-                result.oracle_status.value,
-                result.reason,
-                serialized,
-            ),
-        )
+    jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+    per_trial = jsonl_path.parent / f"{result.run_id}_{result.case_id}_trial{result.trial}.json"
+    # Reserve the immutable record before modifying either append-only index.
+    # Existing historical names are retained; new modes use fresh run UUIDs.
+    with per_trial.open("x", encoding="utf-8") as target:
+        target.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    with closing(_connect(db_path)) as connection:
+        with connection:
+            connection.execute(
+                """
+                INSERT INTO trials (
+                    run_id, timestamp_utc, trial, case_id, source_set,
+                    execution_status, oracle_status, reason, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    result.run_id,
+                    result.timestamp_utc,
+                    result.trial,
+                    result.case_id,
+                    result.source_set,
+                    result.execution_status.value,
+                    result.oracle_status.value,
+                    result.reason,
+                    serialized,
+                ),
+            )
     jsonl_path.parent.mkdir(parents=True, exist_ok=True)
     with jsonl_path.open("a", encoding="utf-8") as target:
         target.write(serialized + "\n")
-    per_trial = PROJECT_ROOT / "results" / "raw" / f"{result.run_id}_{result.case_id}_trial{result.trial}.json"
-    per_trial.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def export_results(output: Path | None = None, db_path: Path = DEFAULT_DB) -> Path:
     destination = output or PROJECT_ROOT / "results" / "processed" / "trials.csv"
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with _connect(db_path) as connection:
+    with closing(_connect(db_path)) as connection:
         rows = connection.execute("SELECT payload_json FROM trials ORDER BY id").fetchall()
     payloads: list[dict[str, Any]] = [json.loads(row[0]) for row in rows]
     fields = [

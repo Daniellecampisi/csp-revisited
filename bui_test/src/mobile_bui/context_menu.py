@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 
 from .contexts import switch_to_chromium, switch_to_native
@@ -21,6 +22,10 @@ class NewTabObservation:
     resulting_urls: list[str]
     menu_screenshot: str
     menu_hierarchy: str
+
+
+class NativeActionUnavailable(RuntimeError):
+    """A populated native link menu lacks the exact requested command."""
 
 
 def _save_native_evidence(driver, screenshot: Path, hierarchy: Path) -> list[str]:
@@ -50,7 +55,10 @@ def open_link_in_new_tab(
     duration_ms: int = 1500,
     allow_group_fallback: bool = False,
     timeout: float = 15.0,
+    requested_label: str = 'Open in new tab',
 ) -> NewTabObservation:
+    if requested_label not in {'Open in new tab', 'Open in new window'}:
+        raise ValueError('Unreviewed native command')
     point = viewport_element_center(driver, element)
     handles_before = list(driver.window_handles)
     switch_to_native(driver)
@@ -60,13 +68,15 @@ def open_link_in_new_tab(
     )
     labels = _save_native_evidence(driver, screenshot, hierarchy)
 
-    selected_label = "Open in new tab"
+    selected_label = requested_label
     try:
         menu_item = _exact_menu_item(driver, selected_label, 8.0)
-    except Exception as exact_error:
-        if not allow_group_fallback:
-            raise RuntimeError(
-                "Native Chrome menu did not expose the exact 'Open in new tab' item. "
+    except TimeoutException as exact_error:
+        if not allow_group_fallback or requested_label != 'Open in new tab':
+            source = hierarchy.read_text(encoding="utf-8")
+            error_type = NativeActionUnavailable if "context_menu" in source and labels else RuntimeError
+            raise error_type(
+                f"Native Chrome menu did not expose the exact '{selected_label}' item. "
                 f"Visible labels: {labels}. Evidence: {screenshot}, {hierarchy}"
             ) from exact_error
         selected_label = "Open in new tab in group"
@@ -74,14 +84,17 @@ def open_link_in_new_tab(
 
     menu_item.click()
     switch_to_chromium(driver, chromium)
-    WebDriverWait(driver, timeout).until(lambda current: len(current.window_handles) > len(handles_before))
+    try:
+        WebDriverWait(driver, timeout).until(lambda current: len(current.window_handles) > len(handles_before))
+    except TimeoutException:
+        # A browser may refuse the destination (notably a top-level data: URL).
+        # Keep the menu evidence and let the oracle classify absent navigation.
+        pass
     new_handles = [handle for handle in driver.window_handles if handle not in handles_before]
     resulting_urls: list[str] = []
     for handle in new_handles:
         driver.switch_to.window(handle)
         resulting_urls.append(driver.current_url)
-    if not new_handles:
-        raise RuntimeError("Menu selection returned but no new window handle appeared")
     return NewTabObservation(
         point=point,
         menu_label=selected_label,

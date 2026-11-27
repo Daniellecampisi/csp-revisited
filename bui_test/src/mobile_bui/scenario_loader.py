@@ -21,13 +21,20 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def classify_action(action: dict[str, Any]) -> tuple[ActionSupport, str | None, str]:
+def classify_action(action: dict[str, Any], source_set: str) -> tuple[ActionSupport, str | None, str]:
     action_type = str(action.get("type", ""))
     interaction = action.get("interaction") or {}
     title = str(interaction.get("title", ""))
     selector = str(action.get("tag", ""))
     if not title or not selector:
         return ActionSupport.INVALID_SOURCE, None, "Missing action title or target selector."
+    # This loader classifies Android Chrome adaptations of imported BUIzz cases.
+    if source_set == "blob" and action_type == "mouse" and title == "Open link in new tab":
+        return (
+            ActionSupport.UNSUPPORTED,
+            None,
+            "Android Chrome does not expose Open in new tab for blob: links; the published BUIzz blob drag-and-drop trigger is a distinct interaction.",
+        )
     if action_type == "mouse" and title == "Open link in new tab":
         return (
             ActionSupport.IMPLEMENTED,
@@ -71,7 +78,7 @@ def parse_scenario(path: Path, source_set: str, source_root: Path | None = None)
     for raw_action in actions_raw:
         if not isinstance(raw_action, dict):
             raise ValueError(f"Scenario action is not an object: {path}")
-        support, mapping, note = classify_action(raw_action)
+        support, mapping, note = classify_action(raw_action, source_set)
         interaction = raw_action.get("interaction") or {}
         actions.append(
             ScenarioAction(

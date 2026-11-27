@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from contextlib import closing
 from urllib.parse import urlencode
 from datetime import datetime, timezone
 from pathlib import Path
@@ -53,27 +54,28 @@ def create_app(event_db: Path | str = DEFAULT_EVENT_DB) -> Flask:
     def record_event(event_type: str) -> int:
         query = {key: request.args.getlist(key) for key in request.args}
         body = request.get_data(cache=True, as_text=True)[:10000]
-        with _connect(db_path) as connection:
-            cursor = connection.execute(
-                """
-                INSERT INTO server_events (
-                    timestamp_utc, event_type, run_id, case_id, method,
-                    request_path, query_json, headers_json, body_text
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    datetime.now(timezone.utc).isoformat(),
-                    event_type,
-                    request.args.get("run_id"),
-                    request.args.get("case_id") or request.args.get("scenario_id"),
-                    request.method,
-                    request.path,
-                    json.dumps(query, sort_keys=True),
-                    json.dumps(_safe_headers(), sort_keys=True),
-                    body,
-                ),
-            )
-            return int(cursor.lastrowid)
+        with closing(_connect(db_path)) as connection:
+            with connection:
+                cursor = connection.execute(
+                    """
+                    INSERT INTO server_events (
+                        timestamp_utc, event_type, run_id, case_id, method,
+                        request_path, query_json, headers_json, body_text
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        datetime.now(timezone.utc).isoformat(),
+                        event_type,
+                        request.args.get("run_id"),
+                        request.args.get("case_id") or request.args.get("scenario_id"),
+                        request.method,
+                        request.path,
+                        json.dumps(query, sort_keys=True),
+                        json.dumps(_safe_headers(), sort_keys=True),
+                        body,
+                    ),
+                )
+                return int(cursor.lastrowid)
 
     @app.get("/health")
     def health():
@@ -152,7 +154,7 @@ def create_app(event_db: Path | str = DEFAULT_EVENT_DB) -> Flask:
                 clauses.append(f"{column} = ?")
                 values.append(value)
         where = " WHERE " + " AND ".join(clauses) if clauses else ""
-        with _connect(db_path) as connection:
+        with closing(_connect(db_path)) as connection:
             rows = connection.execute(f"SELECT * FROM server_events{where} ORDER BY id", values).fetchall()
         return jsonify([dict(row) for row in rows])
 
