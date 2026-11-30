@@ -196,3 +196,41 @@ scraper/src/test_output
 /bui_test/TestOutput
 /bui_test/*.png
 /bui_test/backups
+
+# Images at any directory depth, including mixed-case extensions
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[sS][vV][gG]
+
+# Allow only this Goal 3 CSV through the general CSV exclusion
+!/bui_test/results/goal3/20261118T000440474932Z/coverage.csv
+# Local-only thesis documents and investigation material
+/bui_test/investigation/
+/bui_test/thesis-tables/
+/bui_test/collection/
+
+# Remaining generated trial and verification output
+/bui_test/results/trials/
+/bui_test/results/goal3/
+
+# Local databases and aggregate diagnostic logs
+/bui_test/results/mobile_bui.sqlite3
+/bui_test/results/raw/trials.jsonl
+
+# Raw records containing local machine paths
+/bui_test/results/raw/55f9c1c9-2930-498c-9d4e-cc62441a4928_2479_DEPTH1_trial1.json
+/bui_test/results/raw/5d6e99c6-396c-431c-b4d2-53885afb61bb_1680_DEPTH1_trial1.json
+/bui_test/results/raw/63c3a570-88df-4671-8a73-979002cc05bd_2479_DEPTH1_trial1.json
+/bui_test/results/raw/6dede84f-2663-4185-916c-10b8d778566f_1680_DEPTH1_trial1.json
+/bui_test/results/raw/e9abcb1d-10ea-46e9-a77c-443c31e5cd3a_2479_DEPTH1_trial1.json
+
+# Local scratch files and manual captures
+/bui_test/context_menu_failure.xml
+/bui_test/context_menu_native.xml
+/temp.txt

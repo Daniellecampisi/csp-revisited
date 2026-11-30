@@ -1,0 +1,14 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<a id="a1" target="_blank" href="blob:http://10.0.2.2:8765/2d16a5b8-d799-4ce6-893f-12bd7302f63d">click</a>
+<script nonce="">
+window.onload = function() {
+    a1.href=URL.createObjectURL(new Blob(["<script nonce=123>document.documentElement.dataset.mobileBuiScriptExecuted='true';fetch('http://10.0.2.2:8765/report/report?run_id=6dcc58bb-dd80-4830-9a0d-04eea2e87909&case_id=2479_DEPTH1&bf=1')<\/script>"],{type:"text/html"}))
+};
+</script>
+
+</body></html>

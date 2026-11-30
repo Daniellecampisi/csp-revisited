@@ -1,0 +1,120 @@
+{
+  "run_id": "e34d189c-e0eb-48c4-a2e3-42f12298aa59",
+  "timestamp_utc": "2026-11-18T00:33:43.967277+00:00",
+  "trial": 3,
+  "case_id": "1682_DEPTH1",
+  "source_set": "data",
+  "upstream_commit": "4d573c437f0ca88824b9a15af66255ad147a5f49",
+  "original_html_filename": "sep_100.html",
+  "original_html_sha256": "0a612c68c5273cd112946cc65ca921f47d3fdc7506938758ae09cf930adf5e3e",
+  "original_json_filename": "1682_DEPTH1.json",
+  "original_json_sha256": "287dd7e6a2b4623a7bafdeff83a95f4c457f381a532f89c8cfc66df8f4c82e01",
+  "source_browser": "brave",
+  "tested_browser": "Android Chrome",
+  "original_corpus_url": "https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B&browser_name=brave&scenario_id=1682_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B",
+  "adapted_url": "http://10.0.2.2:8765/render/sep_100?csp=script-src+%27nonce-123%27+%27unsafe-eval%27%3Bconnect-src+https%3A%2F%2Fattacker.com%3B&browser_name=brave&scenario_id=1682_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B&adapt=mobile&run_id=e34d189c-e0eb-48c4-a2e3-42f12298aa59&case_id=1682_DEPTH1",
+  "csp": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+  "response_csp_header": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+  "interaction_source_title": "Open link in new window",
+  "interaction_source_type": "mouse",
+  "android_mapping": "android_chrome_native_long_press_open_in_new_window",
+  "precondition_satisfied": true,
+  "navigation_success": false,
+  "new_tab_count": 0,
+  "resulting_url": null,
+  "resulting_scheme": null,
+  "script_executed": null,
+  "report_request_received": false,
+  "csp_violations": [],
+  "baseline_observations": {
+    "initial_url": "http://10.0.2.2:8765/render/sep_100?csp=script-src+%27nonce-123%27+%27unsafe-eval%27%3Bconnect-src+https%3A%2F%2Fattacker.com%3B&browser_name=brave&scenario_id=1682_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B&adapt=mobile&run_id=e34d189c-e0eb-48c4-a2e3-42f12298aa59&case_id=1682_DEPTH1",
+    "link_href": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=e34d189c-e0eb-48c4-a2e3-42f12298aa59&case_id=1682_DEPTH1&bf=1'</script>",
+    "link_scheme": "data",
+    "document_ready_state": "complete",
+    "script_executed": false,
+    "response_csp_header": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+    "window_handles": [
+      "3532E4ED8FC0440A469F15692C8FB2F3"
+    ],
+    "server_events": [
+      {
+        "body_text": "",
+        "case_id": "1682_DEPTH1",
+        "event_type": "render",
+        "headers_json": "{\"User-Agent\": \"Python-urllib/3.10\"}",
+        "id": 88,
+        "method": "GET",
+        "query_json": "{\"adapt\": [\"mobile\"], \"bf\": [\"1\"], \"browser_name\": [\"brave\"], \"case_id\": [\"1682_DEPTH1\"], \"corpus\": [\"https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B\"], \"csp\": [\"script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;\"], \"run_id\": [\"e34d189c-e0eb-48c4-a2e3-42f12298aa59\"], \"scenario_id\": [\"1682_DEPTH1.json\"]}",
+        "request_path": "/render/sep_100",
+        "run_id": "e34d189c-e0eb-48c4-a2e3-42f12298aa59",
+        "timestamp_utc": "2026-11-18T00:33:54.003252+00:00"
+      },
+      {
+        "body_text": "",
+        "case_id": "1682_DEPTH1",
+        "event_type": "render",
+        "headers_json": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"}",
+        "id": 89,
+        "method": "GET",
+        "query_json": "{\"adapt\": [\"mobile\"], \"bf\": [\"1\"], \"browser_name\": [\"brave\"], \"case_id\": [\"1682_DEPTH1\"], \"corpus\": [\"https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B\"], \"csp\": [\"script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;\"], \"run_id\": [\"e34d189c-e0eb-48c4-a2e3-42f12298aa59\"], \"scenario_id\": [\"1682_DEPTH1.json\"]}",
+        "request_path": "/render/sep_100",
+        "run_id": "e34d189c-e0eb-48c4-a2e3-42f12298aa59",
+        "timestamp_utc": "2026-11-18T00:33:54.073819+00:00"
+      }
+    ],
+    "report_request_received": false,
+    "browser_log_count": 2,
+    "browser_logs_available": true
+  },
+  "post_observations": {},
+  "environment": {
+    "android_release": "15",
+    "android_api": "35",
+    "chrome_version": "156.0.8078.79",
+    "startup_mode": "attach-running",
+    "device": "emulator-5554",
+    "platform_name": "Android",
+    "platform_version": "15",
+    "browser_name": "Chrome",
+    "browser_version": "unknown",
+    "automation_name": "UiAutomator2",
+    "appium_url": "http://127.0.0.1:4723",
+    "capability_exclude_switches": [
+      "disable-fre"
+    ],
+    "capability_no_reset": true,
+    "served_html_sha256": "c069b33ed4691e31675ab3c2d3396e166f973545a08e3af4ecb7bb8becbe8de9",
+    "served_payload_verified": true,
+    "decoded_target_payload_sha256": "82c10d018ea3da778cdfca7612860d1307975b7b27dc36a2d9e8477279bf3d6d"
+  },
+  "evidence": {
+    "artifact_bundle": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3",
+    "baseline_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_baseline.png",
+    "baseline_dom": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_baseline.html",
+    "failure_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_failure.png",
+    "failure_hierarchy": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_failure.xml",
+    "failure_native_hierarchy": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3\\failure_native.xml",
+    "failure_native_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3\\failure_native.png"
+  },
+  "oracle_status": "INCONCLUSIVE",
+  "execution_status": "UNSUPPORTED",
+  "reason": "NativeActionUnavailable: Native Chrome menu did not expose the exact 'Open in new window' item. Visible labels: ['click', \"data:text/html,&lt;script&gt;document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=e34d189c-e0eb-48c4-a2e3-42f12298aa59&amp;case_id=1682_DEPTH1&amp;bf=1%27&lt;/script&gt;\", 'Open in new tab', 'Open in new tab in group', 'Open in Incognito tab', 'Open in other window']. Evidence: C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_context_menu.png, C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\e34d189c-e0eb-48c4-a2e3-42f12298aa59_1682_DEPTH1_trial3_context_menu.xml",
+  "adaptation_notes": [
+    "Corpus page mapped from https://attacker.com to http://10.0.2.2:8765.",
+    "Report target mapped to the local HTTP collector; original and adapted files are stored separately."
+  ],
+  "fidelity_flags": [
+    "SCHEME_CHANGED_HTTPS_TO_HTTP",
+    "ORIGIN_CHANGED",
+    "PIPELINE_VALIDATION_ONLY"
+  ],
+  "result_origin": "live_device",
+  "adapted_html_sha256": "71012fff9e88449ad53af54f0ae9a9bce3e11980e660bd3aed8f382d12919ac5",
+  "interaction_mode": "native-new-window",
+  "record_type": "EXPERIMENT",
+  "availability_status": "BROWSER_DOES_NOT_OFFER_ACTION",
+  "failure_stage": "interaction",
+  "interaction_outcome": "EXACT_NATIVE_ACTION_UNAVAILABLE",
+  "navigation_outcome": "NOT_ATTEMPTED",
+  "csp_observations": {}
+}

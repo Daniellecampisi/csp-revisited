@@ -1,0 +1,205 @@
+{
+  "run_id": "de5bb4d4-bc76-49ca-b17e-0d7c7b348143",
+  "timestamp_utc": "2026-11-18T00:13:46.225675+00:00",
+  "trial": 2,
+  "case_id": "1680_DEPTH1",
+  "source_set": "data",
+  "upstream_commit": "4d573c437f0ca88824b9a15af66255ad147a5f49",
+  "original_html_filename": "sep_100.html",
+  "original_html_sha256": "0a612c68c5273cd112946cc65ca921f47d3fdc7506938758ae09cf930adf5e3e",
+  "original_json_filename": "1680_DEPTH1.json",
+  "original_json_sha256": "0f45849f1be1a1f7179be5756a35fb32415cf3c9a35dc54182e1ea020885bbc9",
+  "source_browser": "brave",
+  "tested_browser": "Android Chrome",
+  "original_corpus_url": "https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B&browser_name=brave&scenario_id=1680_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B",
+  "adapted_url": "http://10.0.2.2:8765/render/sep_100?csp=script-src+%27nonce-123%27+%27unsafe-eval%27%3Bconnect-src+https%3A%2F%2Fattacker.com%3B&browser_name=brave&scenario_id=1680_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B&adapt=mobile&run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1",
+  "csp": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+  "response_csp_header": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+  "interaction_source_title": "Open link in new tab",
+  "interaction_source_type": "mouse",
+  "android_mapping": "android_chrome_native_long_press_open_in_new_tab",
+  "precondition_satisfied": true,
+  "navigation_success": true,
+  "new_tab_count": 1,
+  "resulting_url": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E",
+  "resulting_scheme": "data",
+  "script_executed": false,
+  "report_request_received": false,
+  "csp_violations": [
+    {
+      "level": "SEVERE",
+      "message": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-123' 'unsafe-eval''. Either the 'unsafe-inline' keyword, a hash ('sha256-bo2cB0L8AopTuDrdCbeNDFp8oBb/behcDeFIVRkhTJ0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+      "source": "security",
+      "timestamp": 1794960842394
+    }
+  ],
+  "baseline_observations": {
+    "initial_url": "http://10.0.2.2:8765/render/sep_100?csp=script-src+%27nonce-123%27+%27unsafe-eval%27%3Bconnect-src+https%3A%2F%2Fattacker.com%3B&browser_name=brave&scenario_id=1680_DEPTH1.json&bf=1&corpus=https%3A%2F%2Fattacker.com%2Frender%2Fsep_100%3Fcsp%3Dscript-src%2520%2527nonce-123%2527%2520%2527unsafe-eval%2527%253Bconnect-src%2520https%253A%2F%2Fattacker.com%253B&adapt=mobile&run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1",
+    "link_href": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1'</script>",
+    "link_scheme": "data",
+    "document_ready_state": "complete",
+    "script_executed": false,
+    "response_csp_header": "script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;",
+    "window_handles": [
+      "3532E4ED8FC0440A469F15692C8FB2F3"
+    ],
+    "server_events": [
+      {
+        "body_text": "",
+        "case_id": "1680_DEPTH1",
+        "event_type": "render",
+        "headers_json": "{\"User-Agent\": \"Python-urllib/3.10\"}",
+        "id": 25,
+        "method": "GET",
+        "query_json": "{\"adapt\": [\"mobile\"], \"bf\": [\"1\"], \"browser_name\": [\"brave\"], \"case_id\": [\"1680_DEPTH1\"], \"corpus\": [\"https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B\"], \"csp\": [\"script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;\"], \"run_id\": [\"de5bb4d4-bc76-49ca-b17e-0d7c7b348143\"], \"scenario_id\": [\"1680_DEPTH1.json\"]}",
+        "request_path": "/render/sep_100",
+        "run_id": "de5bb4d4-bc76-49ca-b17e-0d7c7b348143",
+        "timestamp_utc": "2026-11-18T00:13:56.011191+00:00"
+      },
+      {
+        "body_text": "",
+        "case_id": "1680_DEPTH1",
+        "event_type": "render",
+        "headers_json": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"}",
+        "id": 26,
+        "method": "GET",
+        "query_json": "{\"adapt\": [\"mobile\"], \"bf\": [\"1\"], \"browser_name\": [\"brave\"], \"case_id\": [\"1680_DEPTH1\"], \"corpus\": [\"https://attacker.com/render/sep_100?csp=script-src%20%27nonce-123%27%20%27unsafe-eval%27%3Bconnect-src%20https%3A//attacker.com%3B\"], \"csp\": [\"script-src 'nonce-123' 'unsafe-eval';connect-src https://attacker.com;\"], \"run_id\": [\"de5bb4d4-bc76-49ca-b17e-0d7c7b348143\"], \"scenario_id\": [\"1680_DEPTH1.json\"]}",
+        "request_path": "/render/sep_100",
+        "run_id": "de5bb4d4-bc76-49ca-b17e-0d7c7b348143",
+        "timestamp_utc": "2026-11-18T00:13:56.082115+00:00"
+      }
+    ],
+    "report_request_received": false,
+    "browser_log_count": 2,
+    "browser_logs_available": true
+  },
+  "post_observations": {
+    "menu_label": "Open in new tab",
+    "visible_native_labels": [
+      "click",
+      "data:text/html,&lt;script&gt;document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&amp;case_id=1680_DEPTH1&amp;bf=1%27&lt;/script&gt;",
+      "Open in new tab",
+      "Open in new tab in group",
+      "Open in Incognito tab",
+      "Open in new window",
+      "Copy link address",
+      "Copy link text",
+      "Download link",
+      "Share link"
+    ],
+    "new_handles": [
+      "33648E5CEAE1A16033D0748AB7AA5A53"
+    ],
+    "resulting_urls_at_creation": [
+      "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E"
+    ],
+    "final_url": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E",
+    "server_events": [],
+    "browser_log_count": 1,
+    "browser_logs_available": true,
+    "script_executed": false,
+    "csp_violations": [
+      {
+        "level": "SEVERE",
+        "message": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-123' 'unsafe-eval''. Either the 'unsafe-inline' keyword, a hash ('sha256-bo2cB0L8AopTuDrdCbeNDFp8oBb/behcDeFIVRkhTJ0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "source": "security",
+        "timestamp": 1794960842394
+      }
+    ],
+    "gesture_geometry": {
+      "x": 67,
+      "y": 321,
+      "rect": {
+        "height": 18.666667938232422,
+        "inner_height": 785,
+        "inner_width": 411,
+        "ratio": 2.625,
+        "scale": 1,
+        "top_level": true,
+        "width": 35.19047546386719,
+        "x": 8,
+        "y": 8
+      },
+      "translation_method": "verified_chrome_toolbar_and_js_viewport"
+    }
+  },
+  "environment": {
+    "android_release": "15",
+    "android_api": "35",
+    "chrome_version": "156.0.8078.79",
+    "startup_mode": "attach-running",
+    "device": "emulator-5554",
+    "platform_name": "Android",
+    "platform_version": "15",
+    "browser_name": "Chrome",
+    "browser_version": "unknown",
+    "automation_name": "UiAutomator2",
+    "appium_url": "http://127.0.0.1:4723",
+    "capability_exclude_switches": [
+      "disable-fre"
+    ],
+    "capability_no_reset": true,
+    "served_html_sha256": "3c8e8c2cf3dc0475e31777bf36fcf1b74bb120d69c35453125a188c58b3de9f1",
+    "served_payload_verified": true,
+    "decoded_target_payload_sha256": "0de2dfa89c2aeea6404fd86fc338ee782022c81e0df880f8bcd0a2a06fcac906"
+  },
+  "evidence": {
+    "artifact_bundle": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2",
+    "baseline_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_baseline.png",
+    "baseline_dom": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_baseline.html",
+    "post_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_post.png",
+    "post_dom": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_post.html",
+    "post_native_hierarchy": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_post.xml",
+    "baseline_native_hierarchy": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2\\baseline_native.xml",
+    "baseline_native_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\trials\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2\\baseline_native.png",
+    "context_menu_screenshot": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\screenshots\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_context_menu.png",
+    "context_menu_hierarchy": "C:\\code\\4900\\csp-revisited\\bui_test\\results\\ui_hierarchy\\de5bb4d4-bc76-49ca-b17e-0d7c7b348143_1680_DEPTH1_trial2_context_menu.xml"
+  },
+  "oracle_status": "CONSISTENT",
+  "execution_status": "PASS",
+  "reason": "Expected data document loaded; data-attributed inline script-src block observed. Missing execution marker in uninstrumented templates remains unknown.",
+  "adaptation_notes": [
+    "Corpus page mapped from https://attacker.com to http://10.0.2.2:8765.",
+    "Report target mapped to the local HTTP collector; original and adapted files are stored separately."
+  ],
+  "fidelity_flags": [
+    "SCHEME_CHANGED_HTTPS_TO_HTTP",
+    "ORIGIN_CHANGED",
+    "PIPELINE_VALIDATION_ONLY"
+  ],
+  "result_origin": "live_device",
+  "adapted_html_sha256": "71012fff9e88449ad53af54f0ae9a9bce3e11980e660bd3aed8f382d12919ac5",
+  "interaction_mode": "native",
+  "record_type": "EXPERIMENT",
+  "availability_status": "EXECUTED_NATIVE",
+  "failure_stage": null,
+  "interaction_outcome": "NATIVE_OPEN_IN_NEW_TAB_SELECTED",
+  "navigation_outcome": "EXPECTED_DOCUMENT_LOADED",
+  "csp_observations": {
+    "oracle_version": "android-document-v1",
+    "expected_directive": "script-src",
+    "exact_destination": true,
+    "document_loaded": true,
+    "script_execution_established": false,
+    "fetch_attempt_observed": null,
+    "collector_received": false,
+    "attributed_browser_logs": [
+      {
+        "level": "SEVERE",
+        "message": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-123' 'unsafe-eval''. Either the 'unsafe-inline' keyword, a hash ('sha256-bo2cB0L8AopTuDrdCbeNDFp8oBb/behcDeFIVRkhTJ0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "source": "security",
+        "timestamp": 1794960842394
+      }
+    ],
+    "csp_block_evidence": [
+      {
+        "level": "SEVERE",
+        "message": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=de5bb4d4-bc76-49ca-b17e-0d7c7b348143&case_id=1680_DEPTH1&bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-123' 'unsafe-eval''. Either the 'unsafe-inline' keyword, a hash ('sha256-bo2cB0L8AopTuDrdCbeNDFp8oBb/behcDeFIVRkhTJ0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "source": "security",
+        "timestamp": 1794960842394
+      }
+    ],
+    "structured_violation_event": "not instrumented",
+    "execution_marker_available": true
+  }
+}

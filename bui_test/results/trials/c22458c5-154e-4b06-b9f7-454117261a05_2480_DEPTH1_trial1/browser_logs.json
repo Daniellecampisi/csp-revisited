@@ -1,0 +1,20 @@
+[
+  {
+    "level": "SEVERE",
+    "message": "blob:http://10.0.2.2:8765/36593d1c-ea2e-43f8-87ff-7f27cbcb1bf2 0 Connecting to 'http://10.0.2.2:8765/report/report?run_id=c22458c5-154e-4b06-b9f7-454117261a05&case_id=2480_DEPTH1&bf=1' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+    "source": "security",
+    "timestamp": 1794961283083
+  },
+  {
+    "level": "SEVERE",
+    "message": "blob:http://10.0.2.2:8765/36593d1c-ea2e-43f8-87ff-7f27cbcb1bf2 0 Fetch API cannot load http://10.0.2.2:8765/report/report?run_id=c22458c5-154e-4b06-b9f7-454117261a05&case_id=2480_DEPTH1&bf=1. Refused to connect because it violates the document's Content Security Policy.",
+    "source": "javascript",
+    "timestamp": 1794961283092
+  },
+  {
+    "level": "SEVERE",
+    "message": "blob:http://10.0.2.2:8765/36593d1c-ea2e-43f8-87ff-7f27cbcb1bf2 0:82 Uncaught TypeError: Failed to fetch",
+    "source": "javascript",
+    "timestamp": 1794961283129
+  }
+]
