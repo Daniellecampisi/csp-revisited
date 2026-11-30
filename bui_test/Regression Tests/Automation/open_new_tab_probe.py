@@ -14,9 +14,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 SERVER = "http://127.0.0.1:4723"
 UDID = "emulator-5554"
 
-START_URL = (
-    "http://10.0.2.2:8080/bui_test/back_start.html"
-)
+START_URL = "http://10.0.2.2:8081/back_start.html"
+
 
 driver = None
 

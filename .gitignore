@@ -234,3 +234,6 @@ scraper/src/test_output
 /bui_test/context_menu_failure.xml
 /bui_test/context_menu_native.xml
 /temp.txt
+docs/MOBILE_PILOT_MEETING_BRIEF_2026-11-11.md
+bui_test/ANDROID_PILOT.md
+bui_test/scheme_menu_manual_test.html
