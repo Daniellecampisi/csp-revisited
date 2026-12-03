@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>body{font:20px sans-serif;margin:24px;min-height:200vh}button{font:inherit;padding:16px}</style>
+<h1>__TITLE__</h1>
+<p id="mobile-document-id">Document: __DOCUMENT_ID__</p>
+<p>Start at the top of this page. Use the browser's native refresh and tab controls.</p>
+<button id="mobile-probe">Check CSP now</button>
+<p id="mobile-status">Waiting for the nonce script.</p>
+<script nonce="123">
+(() => {
+  const documentId = "__DOCUMENT_ID__";
+  const query = new URL(location.href).searchParams;
+  const target = location.origin + '/mobile-experiments/blocked?' + query;
+  const endpoint = '/mobile-experiments/events?' + query;
+  let violations = 0;
+  function emit(type, extra = {}) {
+    const event = {type, documentId, url:location.href, nonceRan:true,
+      visibility:document.visibilityState, time:performance.now(), scrollY,
+      navigationType:performance.getEntriesByType('navigation')[0]?.type,
+      userAgent:navigator.userAgent, ...extra};
+    console.info('MOBILE_CSP', JSON.stringify(event));
+    navigator.sendBeacon(endpoint, new Blob([JSON.stringify(event)], {type:'text/plain'}));
+  }
+  addEventListener('securitypolicyviolation', e => {
+    emit('violation', {documentURI:e.documentURI, blockedURI:e.blockedURI,
+      effectiveDirective:e.effectiveDirective, disposition:e.disposition, originalPolicy:e.originalPolicy});
+    document.querySelector('#mobile-status').textContent = 'CSP violations observed: ' + (++violations);
+  });
+  function probe(reason) {
+    emit('probe', {reason});
+    fetch(target).then(() => emit('request-resolved', {reason}), () => emit('request-rejected', {reason}));
+    fetch(location.href, {method:'HEAD', cache:'no-store'})
+      .then(r => emit('header', {reason, csp:r.headers.get('Content-Security-Policy'), status:r.status}))
+      .catch(e => emit('header-error', {message:String(e)}));
+  }
+  document.querySelector('#mobile-status').textContent = 'Nonce-authorized script ran.';
+  document.querySelector('#mobile-probe').addEventListener('click', () => probe('native-probe-button'));
+  document.addEventListener('visibilitychange', () => emit('visibilitychange'));
+  addEventListener('pagehide', e => emit('pagehide', {persisted:e.persisted}));
+  addEventListener('pageshow', e => emit('pageshow', {persisted:e.persisted}));
+  emit('nonce-start');
+  probe('initial');
+})();
+</script>

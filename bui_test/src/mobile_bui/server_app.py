@@ -51,9 +51,11 @@ def create_app(event_db: Path | str = DEFAULT_EVENT_DB) -> Flask:
     app = Flask(__name__)
     db_path = Path(event_db)
 
-    def record_event(event_type: str) -> int:
+    def record_event(event_type: str, *, details: dict | None = None) -> int:
         query = {key: request.args.getlist(key) for key in request.args}
         body = request.get_data(cache=True, as_text=True)[:10000]
+        if details is not None:
+            body = json.dumps(details, sort_keys=True)
         with closing(_connect(db_path)) as connection:
             with connection:
                 cursor = connection.execute(
@@ -174,4 +176,6 @@ def create_app(event_db: Path | str = DEFAULT_EVENT_DB) -> Flask:
         app.logger.exception("Unhandled mobile BUI server error")
         return make_response(f"internal server error: {type(error).__name__}", 500)
 
+    from .mobile_interactions import register_mobile_interactions
+    register_mobile_interactions(app, record_event)
     return app
