@@ -15,7 +15,7 @@ class DocumentOracleTests(unittest.TestCase):
                         document=doc, logs=logs, reports=[], baseline_reports=False, telemetry_complete=True)
 
     def test_real_titleless_blob_fixture_and_wrong_source(self):
-        root = PROJECT_ROOT / 'investigation/full_suite_readiness/artifacts/original_20261117T224349749745Z'
+        root = PROJECT_ROOT / 'tests/fixtures/oracle/original_blob'
         record = json.loads((root / 'result.json').read_text())
         doc = dict(url=record['document']['url'], ready=record['document']['ready'], script_executed=None)
         logs = json.loads((root / 'browser_logs.json').read_text())
@@ -26,7 +26,7 @@ class DocumentOracleTests(unittest.TestCase):
         self.assertEqual(OracleStatus.INCONCLUSIVE, self.check_record('blob', 'sep_134', record['link_href'], doc, wrong)[0])
 
     def test_real_data_fixture_percent_encoding(self):
-        record = json.loads((PROJECT_ROOT / 'results/raw/6516a0ff-715e-470c-989f-d914b63fae51_1680_DEPTH1_trial1.json').read_text())
+        record = json.loads((PROJECT_ROOT / 'tests/fixtures/oracle/original_data/result.json').read_text())
         doc = dict(url=record['resulting_url'], ready='complete', script_executed=False)
         result = self.check_record('data', 'sep_100', record['baseline_observations']['link_href'], doc, record['csp_violations'])
         self.assertEqual(OracleStatus.CONSISTENT, result[0])

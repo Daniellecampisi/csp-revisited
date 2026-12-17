@@ -1,8 +1,0 @@
-[
-  {
-    "level": "SEVERE",
-    "message": "data:text/html,<script>document.documentElement.dataset.mobileBuiScriptExecuted='true';window.location='http://10.0.2.2:8765/report/report?run_id=80dcbd7f-9307-4e37-ba80-eca338cff590&case_id=1680_DEPTH1&bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive 'script-src 'nonce-123' 'unsafe-eval''. Either the 'unsafe-inline' keyword, a hash ('sha256-QcVsIpnClB4VcK9nSD9OXCdZsjUWjUZHWw1F9RFRMwM='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
-    "source": "security",
-    "timestamp": 1794961904811
-  }
-]

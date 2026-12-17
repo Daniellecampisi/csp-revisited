@@ -1,0 +1,14 @@
+{
+    "resulting_url":  "data:text/html,\u003cscript\u003edocument.documentElement.dataset.mobileBuiScriptExecuted=\u0027true\u0027;window.location=\u0027http://10.0.2.2:8765/report/report?run_id=6516a0ff-715e-470c-989f-d914b63fae51\u0026case_id=1680_DEPTH1\u0026bf=1%27%3C/script%3E",
+    "baseline_observations":  {
+                                  "link_href":  "data:text/html,\u003cscript\u003edocument.documentElement.dataset.mobileBuiScriptExecuted=\u0027true\u0027;window.location=\u0027http://10.0.2.2:8765/report/report?run_id=6516a0ff-715e-470c-989f-d914b63fae51\u0026case_id=1680_DEPTH1\u0026bf=1\u0027\u003c/script\u003e"
+                              },
+    "csp_violations":  [
+                           {
+                               "level":  "SEVERE",
+                               "message":  "data:text/html,\u003cscript\u003edocument.documentElement.dataset.mobileBuiScriptExecuted=\u0027true\u0027;window.location=\u0027http://10.0.2.2:8765/report/report?run_id=6516a0ff-715e-470c-989f-d914b63fae51\u0026case_id=1680_DEPTH1\u0026bf=1%27%3C/script%3E 0 Executing inline script violates the following Content Security Policy directive \u0027script-src \u0027nonce-123\u0027 \u0027unsafe-eval\u0027\u0027. Either the \u0027unsafe-inline\u0027 keyword, a hash (\u0027sha256-ZbcCcCGkXVaVii58EzLC7E5ZF1HUiWBaVC3PlSYctJw=\u0027), or a nonce (\u0027nonce-...\u0027) is required to enable inline execution. The action has been blocked.",
+                               "source":  "security",
+                               "timestamp":  1794423260375
+                           }
+                       ]
+}

@@ -13,7 +13,7 @@ venv/
 .venv_main/
 .venv_warc/
 
-config.py
+/scraper/src/config.py
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -35,8 +35,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -98,6 +98,7 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+*.ipynb
 
 # IPython
 profile_default/
@@ -183,8 +184,12 @@ cython_debug/
 #.idea/
 
 
-#Data
-*.csv
+# Local research data and generated catalogues
+/*.csv
+/data/*.csv
+/test_data/*.csv
+/tranco/*.csv
+/bui_test/corpus/adapted/scenario_catalogue.csv
 tools/
 
 #other
@@ -197,19 +202,8 @@ scraper/src/test_output
 /bui_test/*.png
 /bui_test/backups
 
-# Images at any directory depth, including mixed-case extensions
-*.[pP][nN][gG]
-*.[jJ][pP][gG]
-*.[jJ][pP][eE][gG]
-*.[gG][iI][fF]
-*.[wW][eE][bB][pP]
-*.[bB][mM][pP]
-*.[tT][iI][fF]
-*.[tT][iI][fF][fF]
-*.[sS][vV][gG]
-
-# Allow only this Goal 3 CSV through the general CSV exclusion
-!/bui_test/results/goal3/20261118T000440474932Z/coverage.csv
+# Generated database
+/scraper/warcprox.sqlite
 # Local-only thesis documents and investigation material
 /bui_test/investigation/
 /bui_test/thesis-tables/
@@ -238,7 +232,12 @@ docs/MOBILE_PILOT_MEETING_BRIEF_2026-11-11.md
 bui_test/ANDROID_PILOT.md
 bui_test/scheme_menu_manual_test.html
 ztemp/*
-bui_test/results
+bui_test/results/
+# Local-only historical oracle comparison fixtures
+/bui_test/tests/fixtures/oracle/chrome138_blob/
+/bui_test/tests/fixtures/oracle/chrome138_data/
+/bui_test/tests/fixtures/oracle/chrome156_blob/
+/bui_test/tests/fixtures/oracle/chrome156_data/
 bui_test/review
 bui_test/analysis
 db/queries/*

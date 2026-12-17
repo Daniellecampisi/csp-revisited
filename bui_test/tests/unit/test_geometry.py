@@ -5,7 +5,7 @@ from mobile_bui.geometry import chrome_toolbar_translation
 
 class GeometryTests(unittest.TestCase):
     def setUp(self):
-        self.xml = (PROJECT_ROOT / 'results/trials/6dede84f-2663-4185-916c-10b8d778566f_1680_DEPTH1_trial1/baseline_native.xml').read_text()
+        self.xml = (PROJECT_ROOT / 'tests/fixtures/geometry/baseline_native.xml').read_text()
         self.geometry = dict(x=8, y=8, width=35, height=18, ratio=2.625,
                              inner_width=412, inner_height=786, top_level=True, scale=1)
 
