@@ -82,11 +82,21 @@ def address(d,browser,url):
 def tray(d,browser,p,name):
     pick(d,lambda n:n.get('resource-id')=='com.android.chrome:id/tab_switcher_button' if browser=='chrome' else 'TabCounter' in n.get('resource-id','') or n.get('content-desc','').startswith('Non-private Tabs Open'))
     return snap(d,p,name)
-def choose_tab(d,title,p,name):
+def choose_tab(d,title,p,name,*,card_locator=None):
     for attempt in range(3):
-        matches=[n for n in nodes(d) if title in (n.get('text','')+' '+n.get('content-desc',''))]
+        if card_locator is not None:
+            tree=ET.fromstring(d.page_source)
+            matches=card_locator(tree,title)
+            if len(matches)>1:raise RuntimeError('Ambiguous native tab-card containers for '+title)
+        else:
+            matches=[n for n in nodes(d) if title in (n.get('text','')+' '+n.get('content-desc',''))]
         if matches:
-            matches.sort(key=lambda n:0 if n.get('text')==title else 1)
+            if card_locator is None:
+                matches.sort(key=lambda n:0 if n.get('text')==title else 1)
+            else:
+                snap(d,p,name+'_candidate')
+                dump(p/(name+'_selection.json'),dict(title=title,attempt=attempt,candidate=matches[0].attrib,
+                     point=center(matches[0]),children=[n.attrib for n in matches[0].iter()]))
             touch(d,*center(matches[0]));snap(d,p,name);return
         touch(d,540,1800,(540,700))
     raise RuntimeError('Native tab tray does not expose '+title)

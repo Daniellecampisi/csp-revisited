@@ -5,7 +5,7 @@ import re
 from urllib.parse import unquote
 from .models import ExecutionStatus, OracleStatus
 
-ORACLE_VERSION = 'android-document-v1'
+ORACLE_VERSION = 'android-document-v1.2'
 REPORT = 'http://10.0.2.2:8765/report/report'
 
 
@@ -24,7 +24,13 @@ def evaluate(case, *, href, document, logs, reports, baseline_reports,
             attributed.append(entry)
     directive = 'connect-src' if case.source_set == 'blob' else 'script-src'
     blocks = [entry for entry in attributed
-              if directive in entry['message'] and 'blocked' in entry['message'].lower()
+              if directive in entry['message']
+              and ('blocked' in entry['message'].lower()
+                   or (case.source_set == 'data' and
+                       'refused to execute inline script because it violates' in entry['message'].lower())
+                   or (case.source_set == 'blob' and re.search(
+                       r"refused to connect to '.+' because it violates the following content security policy directive:",
+                       entry['message'], re.IGNORECASE)))
               and ('violat' in entry['message'].lower() or 'refused' in entry['message'].lower())
               and (REPORT in entry['message'] if case.source_set == 'blob'
                    else 'inline script' in entry['message'].lower())]

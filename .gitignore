@@ -237,3 +237,7 @@ scraper/src/test_output
 docs/MOBILE_PILOT_MEETING_BRIEF_2026-11-11.md
 bui_test/ANDROID_PILOT.md
 bui_test/scheme_menu_manual_test.html
+ztemp/*
+bui_test/results
+bui_test/review
+bui_test/analysis

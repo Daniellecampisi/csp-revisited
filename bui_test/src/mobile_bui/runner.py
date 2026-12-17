@@ -100,7 +100,21 @@ def _response_csp(url: str, config: LabConfig) -> str | None:
 def _events(config: LabConfig, run_id: str, case_id: str) -> list[dict[str, Any]]:
     query = urlencode({"run_id": run_id, "case_id": case_id})
     with urllib.request.urlopen(f"{config.host_base_url}/api/events?{query}", timeout=5) as response:
-        return json.loads(response.read().decode("utf-8"))
+        events = json.loads(response.read().decode("utf-8"))
+    if not isinstance(events, list) or any(
+        not isinstance(event, dict) or event.get('run_id') != run_id
+        or event.get('case_id') != case_id or 'id' not in event or 'event_type' not in event
+        for event in events
+    ):
+        raise ValueError('Collector returned invalid or incorrectly attributed events')
+    return events
+
+
+def _collector_observation(config: LabConfig, run_id: str, case_id: str) -> dict:
+    try:
+        return dict(available=True, events=_events(config, run_id, case_id))
+    except Exception as error:
+        return dict(available=False, events=[], error=f'{type(error).__name__}: {error}')
 
 
 def _scenario_path(case: ScenarioCase) -> Path:
@@ -151,7 +165,9 @@ def _new_result(case: ScenarioCase, config: LabConfig, run_id: str, trial: int) 
 
 def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str | None = None,
              *, attach_running: bool = False, interaction_mode: str = 'native',
-             positive_control: bool = False, artifact_root: Path | None = None) -> TrialResult:
+             positive_control: bool = False, artifact_root: Path | None = None,
+             chromedriver_executable: str | None = None,
+             page_load_strategy: str | None = None, page_load_timeout: float | None = None) -> TrialResult:
     selected_run_id = run_id or str(uuid.uuid4())
     result = _new_result(case, config, selected_run_id, trial)
     result.interaction_mode = interaction_mode
@@ -234,11 +250,17 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
         preflight = prepare_chrome(config, bundle, attach_running)
         result.environment.update(android_release=preflight.get('android_release'), android_api=preflight.get('android_api'),
                                   chrome_version=preflight.get('chrome_version'), startup_mode='attach-running' if attach_running else 'launch')
-        _dump(bundle / 'requested_capabilities.json', chrome_capabilities(config.device, attach_running=attach_running))
+        chrome_options = {}
+        if chromedriver_executable is not None:
+            chrome_options['chromedriver_executable'] = chromedriver_executable
+        if page_load_strategy is not None:
+            chrome_options['page_load_strategy'] = page_load_strategy
+        _dump(bundle / 'requested_capabilities.json', chrome_capabilities(config.device, attach_running=attach_running,
+                                                                       **chrome_options))
         phase = 'startup_attachment' if attach_running else 'startup_launch'
         try:
-            driver = (create_chrome_driver(config.appium_url, config.device, attach_running=True)
-                      if attach_running else create_chrome_driver(config.appium_url, config.device))
+            driver = (create_chrome_driver(config.appium_url, config.device, attach_running=True, **chrome_options)
+                      if attach_running else create_chrome_driver(config.appium_url, config.device, **chrome_options))
         except Exception as startup_error:
             try:
                 startup_bundle = capture_startup_failure(
@@ -269,6 +291,8 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
             "capability_no_reset": True,
         })
         chromium = switch_to_chromium(driver)
+        if page_load_timeout is not None:
+            driver.set_page_load_timeout(page_load_timeout)
         phase = 'initial_navigation'
         with urllib.request.urlopen(_host_url(result.adapted_url, config), timeout=10) as response:
             served = response.read()
@@ -310,7 +334,8 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
         result.environment['decoded_target_payload_sha256'] = hashlib.sha256(payload.encode()).hexdigest()
         expected_link_scheme = case.source_set
         result.precondition_satisfied = bool(link.is_displayed() and link.is_enabled() and link_href and urlsplit(link_href).scheme == expected_link_scheme)
-        baseline_events = _events(config, selected_run_id, case.case_id)
+        collector_before = _collector_observation(config, selected_run_id, case.case_id)
+        baseline_events = collector_before['events']
         baseline_report = any(event.get("event_type") == "report" for event in baseline_events)
         try:
             baseline_logs = driver.get_log("browser")
@@ -320,6 +345,7 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
             browser_logs_available = False
         _dump(bundle / 'baseline_browser_logs.json', baseline_logs)
         _dump(bundle / 'collector_before.json', baseline_events)
+        _dump(bundle / 'collector_before_status.json', collector_before)
         baseline_png.parent.mkdir(parents=True, exist_ok=True)
         baseline_html.parent.mkdir(parents=True, exist_ok=True)
         if not driver.save_screenshot(str(baseline_png)):
@@ -338,6 +364,7 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
             "report_request_received": baseline_report,
             "browser_log_count": len(baseline_logs),
             "browser_logs_available": browser_logs_available,
+            "collector_available": collector_before['available'],
         }
         result.evidence.update({"baseline_screenshot": str(baseline_png), "baseline_dom": str(baseline_html)})
         if not result.precondition_satisfied:
@@ -419,11 +446,13 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
         post_xml.write_text(driver.page_source, encoding="utf-8")
         if not driver.save_screenshot(str(bundle / 'post_native.png')):
             raise RuntimeError('Post-interaction native screenshot was not saved')
-        server_events = _events(config, selected_run_id, case.case_id)
+        collector_after = _collector_observation(config, selected_run_id, case.case_id)
+        server_events = collector_after['events']
         baseline_event_ids = {event.get("id") for event in baseline_events}
         post_events = [event for event in server_events if event.get("id") not in baseline_event_ids]
         result.report_request_received = any(event.get("event_type") == "report" for event in post_events)
         _dump(bundle / 'collector_after.json', server_events)
+        _dump(bundle / 'collector_after_status.json', collector_after)
         _dump(bundle / 'collector_window.json', dict(start_utc=observation_start,
               end_utc=datetime.now(timezone.utc).isoformat(), events=post_events))
         result.post_observations = {
@@ -435,6 +464,7 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
             "server_events": post_events,
             "browser_log_count": len(browser_logs),
             "browser_logs_available": browser_logs_available,
+            "collector_available": collector_after['available'],
             "script_executed": result.script_executed,
             "csp_violations": result.csp_violations,
         }
@@ -451,7 +481,8 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
             result.post_observations['gesture_geometry'] = observation.point.__dict__
         status, execution, reason, result.csp_observations = evaluate(case, href=link_href, document=document,
             logs=browser_logs, reports=[e for e in post_events if e.get('event_type') == 'report'],
-            baseline_reports=baseline_report, telemetry_complete=browser_logs_available and result.new_tab_count == 1,
+            baseline_reports=baseline_report, telemetry_complete=(browser_logs_available and result.new_tab_count == 1
+                and collector_before['available'] and collector_after['available']),
             positive_control=positive_control)
         result.navigation_success = result.csp_observations['document_loaded'] or (positive_control and result.report_request_received)
         result.navigation_outcome = 'EXPECTED_DOCUMENT_LOADED' if result.navigation_success else 'INCONCLUSIVE'
@@ -529,8 +560,10 @@ def run_case(case: ScenarioCase, config: LabConfig, trial: int = 1, run_id: str 
                 result.evidence['cleanup_error'] = str(cleanup_error)
             try:
                 driver.quit()
-            except Exception:
-                pass
+                result.environment['session_closed'] = True
+            except Exception as quit_error:
+                result.environment['session_closed'] = False
+                result.evidence['quit_error'] = f'{type(quit_error).__name__}: {quit_error}'
         _dump(bundle / 'result.json', result.to_dict())
         _dump(bundle / 'external_artifact_hashes.json', {value: sha256_file(Path(value))
               for value in result.evidence.values() if Path(value).is_file()})

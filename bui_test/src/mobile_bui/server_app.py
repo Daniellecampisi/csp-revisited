@@ -97,6 +97,10 @@ def create_app(event_db: Path | str = DEFAULT_EVENT_DB) -> Flask:
             return make_response("template not found", 404)
         event_id = record_event("render")
         body = selected.read_text(encoding="utf-8")
+        if request.args.get("firefox_no_target") == "1":
+            if template_id != "sep_134" or body.count(' target="_blank"') != 1:
+                return make_response("no-target control requires the known sep_134 anchor", 400)
+            body = body.replace(' target="_blank"', "", 1)
         tracking = urlencode(
             {
                 key: value
