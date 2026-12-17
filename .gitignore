@@ -241,3 +241,4 @@ ztemp/*
 bui_test/results
 bui_test/review
 bui_test/analysis
+db/queries/*
